@@ -1,5 +1,12 @@
 #  SisHotel — API REST de Reservas de Hotel
 
+
+
+# Feito por Enzo Barbeli rm554272 e Felipe Santana rm554259
+
+
+
+
 ## Stack
 - **Runtime:** Node.js 20+
 - **Linguagem:** TypeScript
