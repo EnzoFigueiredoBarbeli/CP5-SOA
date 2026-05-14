@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Guest {
+  id           String        @id @default(uuid()) @db.Char(36)
+  fullName     String        @map("full_name") @db.VarChar(120)
+  document     String        @unique @db.VarChar(30)
+  email        String        @unique @db.VarChar(120)
+  phone        String?       @db.VarChar(30)
+  createdAt    DateTime      @default(now()) @map("created_at")
+  reservations Reservation[]
+
+  @@map("guests")
+}
+
+model Room {
+  id            String        @id @default(uuid()) @db.Char(36)
+  number        Int           @unique
+  type          RoomType
+  capacity      Int
+  pricePerNight Decimal       @map("price_per_night") @db.Decimal(10, 2)
+  status        RoomStatus    @default(ATIVO)
+  reservations  Reservation[]
+
+  @@map("rooms")
+}
+
+model Reservation {
+  id               String            @id @default(uuid()) @db.Char(36)
+  guestId          String            @map("guest_id") @db.Char(36)
+  roomId           String            @map("room_id") @db.Char(36)
+  checkinExpected  DateTime          @map("checkin_expected") @db.Date
+  checkoutExpected DateTime          @map("checkout_expected") @db.Date
+  checkinAt        DateTime?         @map("checkin_at")
+  checkoutAt       DateTime?         @map("checkout_at")
+  status           ReservationStatus @default(CREATED)
+  estimatedAmount  Decimal?          @map("estimated_amount") @db.Decimal(10, 2)
+  finalAmount      Decimal?          @map("final_amount") @db.Decimal(10, 2)
+  guestCount       Int               @default(1) @map("guest_count")
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime?         @updatedAt @map("updated_at")
+
+  guest Guest @relation(fields: [guestId], references: [id])
+  room  Room  @relation(fields: [roomId], references: [id])
+
+  @@index([roomId])
+  @@index([status])
+  @@index([checkinExpected, checkoutExpected])
+  @@map("reservations")
+}
+
+enum RoomType {
+  STANDARD
+  DELUXE
+  SUITE
+}
+
+enum RoomStatus {
+  ATIVO
+  INATIVO
+}
+
+enum ReservationStatus {
+  CREATED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELED
+}
