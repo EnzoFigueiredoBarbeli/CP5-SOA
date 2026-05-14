@@ -159,7 +159,7 @@ curl -X POST http://localhost:3000/api/v1/reservations/<ID>/cancel
 - **Repository:** acesso ao banco via Prisma
 
 ```
-Request → Controller (Zod) → Service (regras) → Repository (Prisma) → PostgreSQL
+
 ```
 
 ### ADR 2 — Prisma Migrate para migrações versionadas
@@ -170,17 +170,9 @@ O check-in só pode ser feito na data exata de `checkinExpected`. Retorna `422 U
 
 ---
 
-## FSM — Ciclo de vida da Reserva
-
-```
-CREATED ──► CHECKED_IN ──► CHECKED_OUT
-   │
-   └──► CANCELED
-```
-
 ---
 
-## 📋 Status Codes
+## Status Codes
 
 | Código | Situação |
 |---|---|
